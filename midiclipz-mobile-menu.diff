@@ -1,0 +1,129 @@
+diff --git a/midiclipz/app.js b/midiclipz/app.js
+index 86ae7be..117a9af 100644
+--- a/midiclipz/app.js
++++ b/midiclipz/app.js
+@@ -431,6 +431,11 @@ var UI = {
+     document.getElementById("overlay").classList.add("on");
+     blip(700,.06);
+   },
++  openMenu: function(){
++    document.getElementById("side").classList.add("menuopen");
++    document.getElementById("overlay").classList.add("on");
++    blip(600,.05);
++  },
+   renderCart: function(){
+     var box=document.getElementById("cartItems");
+     if(!State.cart.length){ box.innerHTML='<div class="empty">ur cart is empty!<br>add some clipz 💿</div>'; }
+@@ -448,6 +453,7 @@ var UI = {
+   },
+   closeAll: function(){
+     document.getElementById("cartDrawer").classList.remove("on");
++    document.getElementById("side").classList.remove("menuopen");
+     document.getElementById("overlay").classList.remove("on");
+     document.getElementById("checkoutModal").classList.remove("on");
+     document.getElementById("receiptModal").classList.remove("on");
+@@ -501,8 +507,18 @@ function bumpHits(){
+   document.getElementById("hits").textContent = ("00000000"+n).slice(-8);
+ }
+ 
++/* keep the sticky header stack (topbar -> marquee -> now playing) from overlapping */
++function stickyLayout(){
++  var tb=document.getElementById("topbar"), mq=document.querySelector(".marquee");
++  if(tb) document.documentElement.style.setProperty("--tbH", tb.offsetHeight+"px");
++  if(mq) document.documentElement.style.setProperty("--mqH", mq.offsetHeight+"px");
++}
++
+ /* ---------- boot ---------- */
+ window.addEventListener("DOMContentLoaded", function(){
++  stickyLayout();
++  window.addEventListener("resize", stickyLayout);
++  window.addEventListener("orientationchange", stickyLayout);
+   State.load();
+   Player.init();
+   UI.renderChip();
+diff --git a/midiclipz/index.html b/midiclipz/index.html
+index e3254ad..84f1be4 100644
+--- a/midiclipz/index.html
++++ b/midiclipz/index.html
+@@ -14,6 +14,7 @@
+ 
+ <!-- ===== TOP BAR / CART ===== -->
+ <div id="topbar">
++  <button id="menuBtn" class="menupill" onclick="UI.openMenu()">☰ MENU</button>
+   <span class="tb-left">midiclipz.com &nbsp;//&nbsp; <span class="blink">●</span> SERVER ONLINE</span>
+   <button id="cartBtn" class="cartpill" onclick="UI.openCart()">
+     🛒 MY CART (<span id="cartCount">0</span>) &mdash; <span id="cartTotal">$0.00</span>
+@@ -43,6 +44,7 @@
+ <div id="layout">
+   <!-- ===== SIDEBAR ===== -->
+   <aside id="side">
++    <button class="sideclose" onclick="UI.closeAll()" aria-label="close menu">×</button>
+     <div class="panel chippanel">
+       <div class="panel-h">★ SOUND CHIP ★</div>
+       <div class="panel-b" id="chipBox"></div>
+diff --git a/midiclipz/style.css b/midiclipz/style.css
+index c43773a..34dfbdf 100644
+--- a/midiclipz/style.css
++++ b/midiclipz/style.css
+@@ -55,6 +55,23 @@ a{ color:#1b3df0; }
+ .cartpill.bump{ animation:bump .4s; }
+ @keyframes bump{ 0%,100%{transform:scale(1)} 30%{transform:scale(1.18) rotate(-3deg)} }
+ 
++/* ===== MOBILE MENU (hamburger -> sidebar drawer) ===== */
++.menupill{
++  display:none; font-family:inherit; font-weight:bold; font-size:12px; cursor:pointer;
++  color:#fff; padding:5px 12px; border-radius:14px;
++  border:2px solid #fff7; border-top-color:#ffffffcc;
++  background:linear-gradient(#5b6bff,#2a1d8f);
++  box-shadow:0 2px 0 #00000055, inset 0 1px 0 #fff6; transition:transform .08s;
++}
++.menupill:active{ transform:translateY(2px); box-shadow:0 0 0 #0000; }
++.sideclose{
++  display:none; position:absolute; top:6px; right:8px; z-index:2;
++  width:30px; height:30px; border-radius:8px; cursor:pointer;
++  font:bold 18px/1 Verdana,sans-serif; color:#fff;
++  background:linear-gradient(#ff5aa0,#c01070); border:2px solid #fff7;
++  box-shadow:0 2px 0 #00000055;
++}
++
+ /* ===== BANNER ===== */
+ #banner{ text-align:center; padding:18px 10px 8px; position:relative; }
+ .wordmark{
+@@ -79,6 +96,7 @@ a{ color:#1b3df0; }
+ 
+ /* ===== MARQUEE ===== */
+ .marquee{
++  position:sticky; top:var(--tbH,30px); z-index:45;
+   overflow:hidden; white-space:nowrap; background:#000;
+   border-top:2px solid #ff2e9a; border-bottom:2px solid #00e0ff;
+   color:#39ff7a; font-weight:bold; padding:4px 0; font-size:12px;
+@@ -91,7 +109,7 @@ a{ color:#1b3df0; }
+ 
+ /* ===== NOW PLAYING ===== */
+ #nowplaying{
+-  position:sticky; top:34px; z-index:40;
++  position:sticky; top:calc(var(--tbH,30px) + var(--mqH,26px)); z-index:40;
+   display:flex; align-items:center; gap:10px;
+   padding:5px 12px;
+   background:linear-gradient(#101030,#1c1c46);
+@@ -446,6 +464,19 @@ body.paused .marquee-track, body.paused .footmq-track, body.paused .blink{ anima
+ @keyframes fall{ 0%{ transform:translateY(-10px) rotate(0); opacity:1; } 100%{ transform:translateY(90vh) rotate(360deg); opacity:0; } }
+ 
+ @media (max-width:720px){
+-  #layout{ flex-direction:column; } #side{ width:100%; flex:none; }
++  #layout{ flex-direction:column; }
+   .wordmark{ font-size:44px; }
++  #menuBtn{ display:inline-block; }
++  .tb-left{ display:none; }                 /* make room for the menu button */
++  /* sidebar items aren't rendered inline; they live in a slide-in menu drawer */
++  #side{
++    position:fixed; top:0; left:0; bottom:0; width:84%; max-width:300px; flex:none;
++    transform:translateX(-100%); transition:transform .25s ease; z-index:95;
++    overflow-y:auto; padding:14px 10px 24px;
++    background:linear-gradient(135deg,#2a0a52,#120a3a);
++    box-shadow:4px 0 16px #000a; border-right:2px solid var(--hot);
++  }
++  #side.menuopen{ transform:translateX(0); }
++  #side > *{ flex-shrink:0; }                /* keep panels full height so the drawer scrolls instead of squashing them */
++  .sideclose{ display:block; }
+ }

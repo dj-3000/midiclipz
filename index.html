@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- MIDI CLIPZ (TM) 2004. best viewed @ 1024x768 in Internet Explorer 6 -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>:::MIDI CLIPZ::: lil' songs 4 lil' prices!!!</title>
+        <link rel="stylesheet" href="style.css?v=34" />
+    </head>
+    <body>
+        <div id="sparkle-layer"></div>
+        <div id="toast"></div>
+
+        <!-- ===== TOP BAR / CART ===== -->
+        <div id="topbar">
+            <button id="menuBtn" class="menupill" onclick="UI.openMenu()">
+                ☰ MENU
+            </button>
+            <span class="tb-left"
+                >midiclipz.com &nbsp;//&nbsp;
+                <span class="blink">●</span> SERVER ONLINE</span
+            >
+            <button id="cartBtn" class="cartpill" onclick="UI.openCart()">
+                🛒 MY CART (<span id="cartCount">0</span>) &mdash;
+                <span id="cartTotal">$0.00</span>
+            </button>
+        </div>
+
+        <!-- ===== BANNER ===== -->
+        <header id="banner">
+            <div class="wordmark">MIDI&nbsp;CLIPZ<span class="tm">™</span></div>
+            <div class="tagline">
+                ★ lil' songs 4 lil' prices ★ collect 'em &middot; play 'em
+                &middot; trade 'em ★
+            </div>
+            <div class="ownedchip">
+                🎧 YOU OWN <b id="ownedNum">0</b> /
+                <span id="ownedTot">0</span> CLIPZ &nbsp;·&nbsp;
+                <span id="credView">★ 0 credits</span>
+            </div>
+        </header>
+
+        <!-- ===== MARQUEE ===== -->
+        <div class="marquee" onclick="UI.marqueeGo()" title="jump to the playing track">
+            <div class="marquee-track" id="marquee">
+                ✦ WELCOME 2 MIDI CLIPZ ✦ NEW DROPS WEEKLY ✦ every clip is a REAL
+                .mid file u keep 4ever ✦ one-click buy = instant download ✦ best
+                viewed @ 1024x768 ✦ sign the guestbook!! ✦
+            </div>
+        </div>
+
+        <!-- ===== NOW PLAYING ===== -->
+        <div id="nowplaying">
+            <span class="np-label">♪ NOW PLAYING:</span>
+            <span id="npTitle" onclick="Player.locate()" title="scroll to this track"
+                >&mdash; nothing yet, hit ▶ on a cartridge! &mdash;</span
+            >
+            <span id="npBar"><i></i></span>
+            <button
+                class="np-play"
+                id="npPlay"
+                onclick="Player.toggle()"
+                title="play / stop"
+            >
+                ▶
+            </button>
+        </div>
+
+        <div id="layout">
+            <!-- ===== SIDEBAR ===== -->
+            <aside id="side">
+                <button
+                    class="sideclose"
+                    onclick="UI.closeAll()"
+                    aria-label="close menu"
+                >
+                    ×
+                </button>
+                <div class="panel chippanel">
+                    <div class="panel-h">★ SOUND CHIP ★</div>
+                    <div class="panel-b" id="chipBox"></div>
+                </div>
+                <div class="panel cratepanel" id="cratePanel">
+                    <div class="panel-h">🎁 MYSTERY CRATE</div>
+                    <div class="panel-b" id="crateBox"></div>
+                </div>
+                <div class="panel creditpanel">
+                    <div class="panel-h">★ CREDITS ★</div>
+                    <div class="panel-b" id="creditBox"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-h">BROWSE BY GENRE</div>
+                    <div class="panel-b" id="genreList"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-h">★ STORE INFO ★</div>
+                    <div class="panel-b infobox">
+                        <p>
+                            all clipz are <b>generated MIDI</b> made w/ the WAMN
+                            engine.
+                        </p>
+                        <p>
+                            buy once, download 4ever. no DRM, no subscription,
+                            no foolin'.
+                        </p>
+                        <p class="counter">
+                            visitor #<span id="hits">00000000</span>
+                        </p>
+                        <p class="tiny tok">
+                            ur token: <b id="tokenView">MC-……</b>
+                        </p>
+                        <p class="tiny">
+                            made with Notepad &amp; love<br />© 2004 midiclipz
+                        </p>
+                    </div>
+                </div>
+                <div class="panel webring">
+                    <div class="panel-h">~ WEB RING ~</div>
+                    <div class="panel-b">
+                        <a href="#" onclick="return false;">« prev</a> ·
+                        <a href="#" onclick="return false;">random</a> ·
+                        <a href="#" onclick="return false;">next »</a>
+                        <div class="bestview">⛏ under construction ⛏</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ===== CATALOG GRID ===== -->
+            <main id="main">
+                <div id="bargainbar" onclick="UI.setFilter('ALL')" title="show all clipz">
+                    💾 BARGAIN BIN BLOWOUT — clipz from <b>10¢</b>!!
+                    &nbsp;|&nbsp;
+                    <span id="filterLabel">showing: ALL CLIPZ</span>
+                </div>
+                <div id="grid"></div>
+            </main>
+        </div>
+
+        <footer id="foot">
+            <div class="footmq">
+                <div class="footmq-track">
+                    ⭐ thanx 4 visiting MIDI CLIPZ ⭐ tell ur friendz ⭐ AOL
+                    keyword: MIDICLIPZ ⭐ &nbsp;&nbsp;&nbsp; ⭐ thanx 4 visiting
+                    MIDI CLIPZ ⭐ tell ur friendz ⭐ AOL keyword: MIDICLIPZ ⭐
+                </div>
+            </div>
+            <div class="badges">
+                <span class="badge ie">IE6 OK</span>
+                <span class="badge ns">NETSCAPE OK</span>
+                <span class="badge val">HTML 4.01</span>
+                <span class="badge dl">56k FRIENDLY</span>
+            </div>
+        </footer>
+
+        <!-- ===== CART DRAWER ===== -->
+        <div id="overlay" onclick="UI.closeAll()"></div>
+        <div id="cartDrawer" class="drawer">
+            <div class="drawer-h">
+                🛒 MY CART <button class="x" onclick="UI.closeAll()">×</button>
+            </div>
+            <div id="cartItems" class="drawer-b"></div>
+            <div class="drawer-f">
+                <div class="grandtotal">
+                    TOTAL: <span id="drawerTotal">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="bigbtn" onclick="UI.checkout()">
+                    PROCEED TO CHECKOUT ►
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== CHECKOUT MODAL ===== -->
+        <div id="checkoutModal" class="modal">
+            <div class="modal-h">
+                ✦ SECURE CHECKOUT ✦
+                <button class="x" onclick="UI.closeAll()">×</button>
+            </div>
+            <div class="modal-b">
+                <div id="coSummary" class="co-summary"></div>
+                <button id="walletBtn" class="bigbtn solana" onclick="UI.payWallet()">
+                    ◎ PAY WITH WALLET
+                </button>
+                <button id="creditBtn" class="bigbtn gold" onclick="UI.redeemCredits()">
+                    ★ PAY WITH CREDITS
+                </button>
+                <div id="coPacks"></div>
+            </div>
+        </div>
+
+        <!-- ===== RECEIPT / SUCCESS ===== -->
+        <div id="receiptModal" class="modal">
+            <div class="modal-h win">
+                ✓ ORDER COMPLETE!!
+                <button class="x" onclick="UI.closeAll()">×</button>
+            </div>
+            <div class="modal-b">
+                <div class="receipt-top">
+                    🎉 THANX 4 UR ORDER 🎉<br /><span class="tiny"
+                        >order #<span id="orderNo"></span
+                    ></span>
+                </div>
+                <div id="receiptItems" class="receipt-items"></div>
+                <div class="receipt-note">
+                    ⬇ grab ur .mid (or .mp3 in ur chip's voice) below ⬇
+                </div>
+                <button
+                    id="receiptDoneBtn"
+                    class="bigbtn"
+                    onclick="UI.receiptDone()"
+                >
+                    SWEET, KEEP SHOPPIN' ►
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== MYSTERY CRATE REVEAL ===== -->
+        <div id="crateModal" class="modal">
+            <div class="modal-h crate">
+                <span id="crateModalTitle">✦ OPENING CRATE ✦</span>
+                <button class="x" onclick="UI.closeAll()">×</button>
+            </div>
+            <div class="modal-b" id="crateModalBody"></div>
+        </div>
+
+        <audio id="aud" preload="none"></audio>
+
+        <script src="seed.js?v=34"></script>
+        <script src="soundfonts.js?v=34"></script>
+        <script src="secrets.js?v=34"></script>
+        <script src="credits.js?v=34"></script>
+        <script src="catalog.js?v=34"></script>
+        <script src="catalog.extra.js?v=34"></script>
+        <script type="module" src="solana.js?v=34"></script>
+        <script src="eth.js?v=34"></script>
+        <script src="app.js?v=34"></script>
+    </body>
+</html>

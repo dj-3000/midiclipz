@@ -1,0 +1,10 @@
+# runtime / local-only artifacts — never commit
+node_modules/
+tests/node_modules/
+.coverage
+_ledger.json
+._led*
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
